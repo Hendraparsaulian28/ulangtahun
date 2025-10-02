@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Special Gift💜</title>
+  <style>
+    body {
+      font-family: 'Segoe UI', sans-serif;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      margin: 0;
+      background: linear-gradient(135deg, #ffe6f0, #e6ccff);
+    }
+    .container {
+      background: #fff0f6;
+      border-radius: 20px;
+      padding: 30px;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+      text-align: center;
+      width: 340px;
+      max-height: 95vh;
+      overflow-y: auto;
+    }
+    .hidden { display: none; }
+
+    .title {
+      font-size: 22px;
+      font-weight: bold;
+      color: #d63384;
+      margin-bottom: 15px;
+    }
+    .photo {
+      width: 120px;
+      height: 120px;
+      border-radius: 50%;
+      border: 5px solid #f3c4fb;
+      margin: 0 auto 15px;
+    }
+    .message {
+      font-size: 16px;
+      margin-bottom: 10px;
+      color: #ff4d6d;
+      display: none;
+    }
+
+    input[type="password"], input[type="text"] {
+      width: 100%;
+      padding: 10px;
+      font-size: 18px;
+      margin-bottom: 10px;
+      border-radius: 10px;
+      border: 2px solid #e0b3ff;
+      text-align: center;
+    }
+
+    .btn-small {
+      display: inline-block;
+      margin-bottom: 10px;
+      padding: 6px 12px;
+      border: none;
+      background: #f3c4fb;
+      color: #333;
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 13px;
+      font-weight: bold;
+      transition: 0.2s;
+    }
+    .btn-small:hover {
+      background: #e0b3ff;
+    }
+
+    .keypad {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      margin-top: 15px;
+    }
+    .btn {
+      background: #fff;
+      border: 2px solid #e0b3ff;
+      border-radius: 12px;
+      padding: 15px;
+      font-size: 18px;
+      font-weight: bold;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+    .btn:hover {
+      background: #f3d9fa;
+    }
+
+    .footer {
+      margin-top: 20px;
+      font-style: italic;
+      font-size: 13px;
+      color: #555;
+    }
+
+    .gift-title {
+      background: #f3c4fb;
+      color: #333;
+      font-weight: bold;
+      padding: 8px;
+      border-radius: 10px;
+      margin-bottom: 15px;
+    }
+    .card {
+      background: #fff;
+      border-radius: 12px;
+      padding: 15px;
+      margin-bottom: 15px;
+      text-align: left;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+    }
+    video {
+      width: 100%;
+      border-radius: 10px;
+      margin-bottom: 10px;
+    }
+    .card h3 {
+      margin: 0;
+      font-size: 16px;
+      color: #d63384;
+    }
+    .card p {
+      font-size: 13px;
+      margin: 8px 0;
+      color: #333;
+    }
+    .card button {
+      display: inline-block;
+      margin-top: 5px;
+      padding: 6px 12px;
+      border: none;
+      background: #f3c4fb;
+      color: #333;
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 13px;
+      font-weight: bold;
+      transition: 0.2s;
+    }
+    .card button:hover {
+      background: #e0b3ff;
+    }
+  </style>
+</head>
+<body>
+  <!-- PIN PAGE -->
+  <div class="container" id="pinPage">
+    <div class="title">Special Gift💜💌</div>
+    <img class="photo" src="ndra.jpeg">
+    <div class="message" id="message">Wrong!</div>
+
+    <!-- Input PIN dan tombol show/hide -->
+    <input type="password" id="pinInput" placeholder="Enter PIN">
+    <button id="togglePin" class="btn-small">Show PIN</button>
+
+    <div class="keypad">
+      <button class="btn">1</button>
+      <button class="btn">2</button>
+      <button class="btn">3</button>
+      <button class="btn">4</button>
+      <button class="btn">5</button>
+      <button class="btn">6</button>
+      <button class="btn">7</button>
+      <button class="btn">8</button>
+      <button class="btn">9</button>
+      <button class="btn">0</button>
+    </div>
+  </div>
+
+  <!-- GIFT PAGE -->
+  <div class="container hidden" id="giftPage">
+    <div class="gift-title">happy birthday!</div>
+
+    <div class="card">
+      <!-- Video hadiah -->
+      <video autoplay loop muted controls>
+        <source src="luvluv.mp4" type="video/mp4">
+        Browser kamu tidak mendukung video.
+      </video>
+      <h3>hi, sayang!</h3>
+      <p>Wishing you a day filled with love, joy, and all the things that make you happiest 💜</p>
+      <button onclick="window.location.href='profil.html'">Pesan</button>
+      <button onclick="window.location.href='doaharapan.html'">Doa dan Harapan</button>
+      <button onclick="window.location.href='historis.html'">Historis</button>
+    </div>
+
+  </div>
+
+  <script>
+    const correctPin = "2505"; // PIN yang benar
+    let inputPin = "";
+    const message = document.getElementById("message");
+    const pinPage = document.getElementById("pinPage");
+    const giftPage = document.getElementById("giftPage");
+    const pinInput = document.getElementById("pinInput");
+    const togglePin = document.getElementById("togglePin");
+
+    // Toggle show/hide PIN
+    togglePin.addEventListener("click", () => {
+      if (pinInput.type === "password") {
+        pinInput.type = "text";
+        togglePin.textContent = "Hide PIN";
+      } else {
+        pinInput.type = "password";
+        togglePin.textContent = "Show PIN";
+      }
+    });
+
+    // Keypad menambahkan angka ke input
+    document.querySelectorAll(".btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        inputPin += btn.textContent;
+        pinInput.value = inputPin;
+
+        if (inputPin.length === 4) {
+          if (inputPin === correctPin) {
+            pinPage.classList.add("hidden");
+            giftPage.classList.remove("hidden");
+          } else {
+            message.style.display = "block";
+            setTimeout(() => message.style.display = "none", 1500);
+            inputPin = "";
+            pinInput.value = "";
+          }
+        }
+      });
+    });
+  </script>
+</body>
+</html>

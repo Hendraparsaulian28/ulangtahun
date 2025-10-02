@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>History</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #fff0f5;
+      margin: 0;
+      padding: 20px;
+    }
+    h1 {
+      text-align: center;
+      color: #d63384;
+      margin-bottom: 20px;
+    }
+    .gallery {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 15px;
+      max-width: 1000px;
+      margin: auto;
+    }
+    .gallery img {
+      width: 88%;
+      height: 200px; /* Tinggi tetap semua gambar */
+      object-fit: cover; /* Potong gambar supaya sesuai ukuran */
+      border-radius: 12px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+      transition: transform 0.3s;
+    }
+    .gallery img:hover {
+      transform: scale(1.05);
+    }
+    .back {
+      display: block;
+      width: max-content;
+      margin: 30px auto;
+      text-decoration: none;
+      padding: 10px 20px;
+      background: #ff4da6;
+      color: white;
+      border-radius: 10px;
+      transition: 0.3s;
+    }
+    .back:hover {
+      background: #cc007a;
+    }
+  </style>
+</head>
+<body>
+  <h1>📸 Historis</h1>
+  
+  <div class="gallery">
+    <img src="1.jpeg" alt="Momen 1">
+    <img src="2.jpeg" alt="Momen 2">
+    <img src="3.jpeg" alt="Momen 3">
+    <img src="4.jpeg" alt="Momen 4">
+    <img src="5.jpeg" alt="Momen 5">
+    <img src="6.jpeg" alt="Momen 6">
+    <img src="7.jpeg" alt="Momen 7">
+    <img src="8.jpeg" alt="Momen 8">
+    <img src="9.jpeg" alt="Momen 9">
+    <img src="10.jpeg" alt="Momen 10">
+    <img src="11.jpeg" alt="Momen 11">
+    <img src="12.jpeg" alt="Momen 12">
+  </div>
+
+  <a href="coba.html" class="back">⬅ back</a>
+</body>
+</html>

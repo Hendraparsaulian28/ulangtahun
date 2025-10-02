@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pesan</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #fcefff;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+      margin: 0;
+      overflow: hidden; /* biar balon ga bikin scroll */
+    }
+    .container {
+      background: #fff;
+      max-width: 700px;
+      padding: 30px;
+      border-radius: 15px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+      text-align: center;
+      position: relative;
+      z-index: 2;
+    }
+    h1 {
+      color: #8a2be2;
+      margin-bottom: 40px;
+      position: relative;
+    }
+    .audio-box {
+      position: absolute;
+      top: 20px;
+      right: 20px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .audio-control {
+      width: 120px;
+      height: 30px;
+    }
+    .music-icon {
+      font-size: 20px;
+      animation: blink 1s infinite alternate;
+    }
+    @keyframes blink {
+      from { opacity: 0.2; transform: scale(0.9); }
+      to { opacity: 1; transform: scale(1.1); }
+    }
+    p {
+      text-align: justify;
+      line-height: 1.7;
+      font-size: 16px;
+      color: #333;
+      white-space: pre-line;
+    }
+    .back {
+      display: inline-block;
+      margin-top: 20px;
+      padding: 10px 20px;
+      text-decoration: none;
+      color: white;
+      background: #8a2be2;
+      border-radius: 8px;
+      transition: 0.3s;
+    }
+    .back:hover {
+      background: #5a189a;
+    }
+
+    /* animasi balon naik */
+    .balloon {
+      position: absolute;
+      bottom: -60px;
+      font-size: 40px;
+      animation: naik linear forwards;
+      z-index: 1;
+      pointer-events: none;
+    }
+    @keyframes naik {
+      to {
+        transform: translateY(-110vh) rotate(10deg);
+        opacity: 0.8;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>💜 Happy Birthday 💜</h1>
+
+    <!-- Musik Background + Ikon 🎵 -->
+    <div class="audio-box">
+      <span class="music-icon">🎵</span>
+      <audio autoplay loop controls class="audio-control">
+        <source src="selamatulangtahun.mp3" type="audio/mpeg">
+        Browser kamu tidak mendukung pemutar musik.
+      </audio>
+    </div>
+
+    <p>
+Hari ini adalah hari spesial yang layak kamu rayakan dengan penuh senyum dan kebahagiaan. Aku berdoa semoga diusiamu yang baru ini kamu selalu diberi kesehatan, umur panjang, serta kekuatan untuk terus melangkah maju mengejar apa pun yang kamu cita-citakan.
+Aku tahu kamu orang yang penuh semangat, punya banyak mimpi besar, dan selalu berusaha keras untuk mewujudkannya. Semoga jalanmu selalu dimudahkan, segala usahamu membuahkan hasil terbaik, dan kamu bisa melihat betapa berartinya perjuangan yang sudah kamu lakukan.
+Semoga ditahun ini kamu juga semakin dikelilingi orang-orang baik, rezekimu selalu lancar, dan setiap harinya penuh dengan momen yang bisa bikin kamu tersenyum. Jangan lupa untuk tetap menjaga dirimu, tetap jadi pribadi rendah hati dan tulus seperti yang aku kenal selama ini.
+Aku bangga sama kamu, bukan hanya karena apa yang sudah kamu capai, tapi juga karena caramu tetap kuat menghadapi setiap tantangan. Aku berharap kamu selalu bahagia, bukan cuma hari ini, tapi setiap hari ke depannya.
+Sekali lagi, selamat ulang tahun ya. Semoga ini jadi awal dari banyak hal indah yang akan kamu jalani. 🎂✨
+    </p>
+
+    <a href="coba.html" class="back">⬅ Back</a>
+  </div>
+
+  <!-- Script balon warna-warni naik -->
+  <script>
+    const warnaBalon = ["🎈", "❤️", "💙", "💛", "🎉", "🎊"];
+
+    function buatBalon() {
+      const balon = document.createElement("div");
+      balon.classList.add("balloon");
+      balon.textContent = warnaBalon[Math.floor(Math.random() * warnaBalon.length)];
+      balon.style.left = Math.random() * window.innerWidth + "px";
+      balon.style.animationDuration = (4 + Math.random() * 4) + "s";
+      document.body.appendChild(balon);
+
+      setTimeout(() => {
+        balon.remove();
+      }, 8000);
+    }
+
+    // bikin beberapa balon tiap 500ms
+    setInterval(() => {
+      for (let i = 0; i < 3; i++) { // 3 balon sekali spawn biar rame
+        buatBalon();
+      }
+    }, 700);
+  </script>
+</body>
+</html>
